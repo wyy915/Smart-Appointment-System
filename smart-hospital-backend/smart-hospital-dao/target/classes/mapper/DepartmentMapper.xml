@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.DepartmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.DepartmentPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="deptCode" column="dept_code" jdbcType="VARCHAR"/>
+        <result property="deptName" column="dept_name" jdbcType="VARCHAR"/>
+        <result property="deptType" column="dept_type" jdbcType="TINYINT"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="location" column="location" jdbcType="VARCHAR"/>
+        <result property="description" column="description" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="sortNum" column="sort_num" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        dept_code, dept_name, dept_type,
+        phone, location, description,
+        status, sort_num, create_time,
+        update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into department
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="deptCode != null">dept_code,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="deptType != null">dept_type,</if>
+            <if test="phone != null">phone,</if>
+            <if test="location != null">location,</if>
+            <if test="description != null">description,</if>
+            <if test="status != null">status,</if>
+            <if test="sortNum != null">sort_num,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="deptCode != null">#{deptCode,jdbcType=VARCHAR},</if>
+            <if test="deptName != null">#{deptName,jdbcType=VARCHAR},</if>
+            <if test="deptType != null">#{deptType,jdbcType=TINYINT},</if>
+            <if test="phone != null">#{phone,jdbcType=VARCHAR},</if>
+            <if test="location != null">#{location,jdbcType=VARCHAR},</if>
+            <if test="description != null">#{description,jdbcType=VARCHAR},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="sortNum != null">#{sortNum,jdbcType=INTEGER},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update department
+        <set>
+            <if test="deptCode != null">dept_code = #{deptCode,jdbcType=VARCHAR},</if>
+            <if test="deptName != null">dept_name = #{deptName,jdbcType=VARCHAR},</if>
+            <if test="deptType != null">dept_type = #{deptType,jdbcType=TINYINT},</if>
+            <if test="phone != null">phone = #{phone,jdbcType=VARCHAR},</if>
+            <if test="location != null">location = #{location,jdbcType=VARCHAR},</if>
+            <if test="description != null">description = #{description,jdbcType=VARCHAR},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="sortNum != null">sort_num = #{sortNum,jdbcType=INTEGER},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from department
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByDeptCode" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from department
+        where dept_code = #{deptCode,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from department
+        order by sort_num asc, id desc
+    </select>
+
+    <select id="selectAllByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from department
+        where status = #{status,jdbcType=TINYINT}
+        order by sort_num asc, id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from department
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                dept_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or dept_code like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or location like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        order by sort_num asc, id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from department
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                dept_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or dept_code like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or location like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.system.mapper.SysOperationLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.system.pojo.SysOperationLogPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userId" column="user_id" jdbcType="BIGINT"/>
+        <result property="moduleName" column="module_name" jdbcType="VARCHAR"/>
+        <result property="operationType" column="operation_type" jdbcType="VARCHAR"/>
+        <result property="businessNo" column="business_no" jdbcType="VARCHAR"/>
+        <result property="requestMethod" column="request_method" jdbcType="VARCHAR"/>
+        <result property="requestUri" column="request_uri" jdbcType="VARCHAR"/>
+        <result property="operationDesc" column="operation_desc" jdbcType="VARCHAR"/>
+        <result property="operationStatus" column="operation_status" jdbcType="TINYINT"/>
+        <result property="costTimeMs" column="cost_time_ms" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        user_id, module_name, operation_type,
+        business_no, request_method, request_uri,
+        operation_desc, operation_status, cost_time_ms,
+        create_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into sys_operation_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="moduleName != null">module_name,</if>
+            <if test="operationType != null">operation_type,</if>
+            <if test="businessNo != null">business_no,</if>
+            <if test="requestMethod != null">request_method,</if>
+            <if test="requestUri != null">request_uri,</if>
+            <if test="operationDesc != null">operation_desc,</if>
+            <if test="operationStatus != null">operation_status,</if>
+            <if test="costTimeMs != null">cost_time_ms,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="userId != null">#{userId,jdbcType=BIGINT},</if>
+            <if test="moduleName != null">#{moduleName,jdbcType=VARCHAR},</if>
+            <if test="operationType != null">#{operationType,jdbcType=VARCHAR},</if>
+            <if test="businessNo != null">#{businessNo,jdbcType=VARCHAR},</if>
+            <if test="requestMethod != null">#{requestMethod,jdbcType=VARCHAR},</if>
+            <if test="requestUri != null">#{requestUri,jdbcType=VARCHAR},</if>
+            <if test="operationDesc != null">#{operationDesc,jdbcType=VARCHAR},</if>
+            <if test="operationStatus != null">#{operationStatus,jdbcType=TINYINT},</if>
+            <if test="costTimeMs != null">#{costTimeMs,jdbcType=INTEGER},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_operation_log
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from sys_operation_log
+        where 1 = 1
+        <if test="userId != null">
+            and user_id = #{userId,jdbcType=BIGINT}
+        </if>
+        <if test="moduleName != null and moduleName != ''">
+            and module_name = #{moduleName,jdbcType=VARCHAR}
+        </if>
+        <if test="operationStatus != null">
+            and operation_status = #{operationStatus,jdbcType=TINYINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from sys_operation_log
+        where 1 = 1
+        <if test="userId != null">
+            and user_id = #{userId,jdbcType=BIGINT}
+        </if>
+        <if test="moduleName != null and moduleName != ''">
+            and module_name = #{moduleName,jdbcType=VARCHAR}
+        </if>
+        <if test="operationStatus != null">
+            and operation_status = #{operationStatus,jdbcType=TINYINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>

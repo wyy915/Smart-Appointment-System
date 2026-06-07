@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/smart-hospital-dao/smart-hospital-dao.iml" filepath="$PROJECT_DIR$/smart-hospital-dao/smart-hospital-dao.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-hospital-service/smart-hospital-service.iml" filepath="$PROJECT_DIR$/smart-hospital-service/smart-hospital-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-hospital-web/smart-hospital-web.iml" filepath="$PROJECT_DIR$/smart-hospital-web/smart-hospital-web.iml" />
+    </modules>
+  </component>
+</project>

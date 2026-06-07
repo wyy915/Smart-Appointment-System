@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.AppointmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.AppointmentPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="appointmentNo" column="appointment_no" jdbcType="VARCHAR"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="scheduleId" column="schedule_id" jdbcType="BIGINT"/>
+        <result property="doctorId" column="doctor_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="appointmentDate" column="appointment_date" jdbcType="DATE"/>
+        <result property="timeSlot" column="time_slot" jdbcType="TINYINT"/>
+        <result property="queueNo" column="queue_no" jdbcType="INTEGER"/>
+        <result property="registrationFee" column="registration_fee" jdbcType="DECIMAL"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="symptomDesc" column="symptom_desc" jdbcType="VARCHAR"/>
+        <result property="cancelReason" column="cancel_reason" jdbcType="VARCHAR"/>
+        <result property="orderTime" column="order_time" jdbcType="TIMESTAMP"/>
+        <result property="payTime" column="pay_time" jdbcType="TIMESTAMP"/>
+        <result property="visitTime" column="visit_time" jdbcType="TIMESTAMP"/>
+        <result property="finishTime" column="finish_time" jdbcType="TIMESTAMP"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        appointment_no, patient_id, schedule_id,
+        doctor_id, department_id, appointment_date,
+        time_slot, queue_no, registration_fee,
+        status, symptom_desc, cancel_reason,
+        order_time, pay_time, visit_time,
+        finish_time, remark, create_time,
+        update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into appointment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="appointmentNo != null">appointment_no,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="scheduleId != null">schedule_id,</if>
+            <if test="doctorId != null">doctor_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="appointmentDate != null">appointment_date,</if>
+            <if test="timeSlot != null">time_slot,</if>
+            <if test="queueNo != null">queue_no,</if>
+            <if test="registrationFee != null">registration_fee,</if>
+            <if test="status != null">status,</if>
+            <if test="symptomDesc != null">symptom_desc,</if>
+            <if test="cancelReason != null">cancel_reason,</if>
+            <if test="orderTime != null">order_time,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="visitTime != null">visit_time,</if>
+            <if test="finishTime != null">finish_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="appointmentNo != null">#{appointmentNo,jdbcType=VARCHAR},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="scheduleId != null">#{scheduleId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">#{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="appointmentDate != null">#{appointmentDate,jdbcType=DATE},</if>
+            <if test="timeSlot != null">#{timeSlot,jdbcType=TINYINT},</if>
+            <if test="queueNo != null">#{queueNo,jdbcType=INTEGER},</if>
+            <if test="registrationFee != null">#{registrationFee,jdbcType=DECIMAL},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="symptomDesc != null">#{symptomDesc,jdbcType=VARCHAR},</if>
+            <if test="cancelReason != null">#{cancelReason,jdbcType=VARCHAR},</if>
+            <if test="orderTime != null">#{orderTime,jdbcType=TIMESTAMP},</if>
+            <if test="payTime != null">#{payTime,jdbcType=TIMESTAMP},</if>
+            <if test="visitTime != null">#{visitTime,jdbcType=TIMESTAMP},</if>
+            <if test="finishTime != null">#{finishTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update appointment
+        <set>
+            <if test="appointmentNo != null">appointment_no = #{appointmentNo,jdbcType=VARCHAR},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="scheduleId != null">schedule_id = #{scheduleId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="appointmentDate != null">appointment_date = #{appointmentDate,jdbcType=DATE},</if>
+            <if test="timeSlot != null">time_slot = #{timeSlot,jdbcType=TINYINT},</if>
+            <if test="queueNo != null">queue_no = #{queueNo,jdbcType=INTEGER},</if>
+            <if test="registrationFee != null">registration_fee = #{registrationFee,jdbcType=DECIMAL},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="symptomDesc != null">symptom_desc = #{symptomDesc,jdbcType=VARCHAR},</if>
+            <if test="cancelReason != null">cancel_reason = #{cancelReason,jdbcType=VARCHAR},</if>
+            <if test="orderTime != null">order_time = #{orderTime,jdbcType=TIMESTAMP},</if>
+            <if test="payTime != null">pay_time = #{payTime,jdbcType=TIMESTAMP},</if>
+            <if test="visitTime != null">visit_time = #{visitTime,jdbcType=TIMESTAMP},</if>
+            <if test="finishTime != null">finish_time = #{finishTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByAppointmentNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where appointment_no = #{appointmentNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectOneActiveByPatientIdAndScheduleId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where patient_id = #{patientId,jdbcType=BIGINT}
+          and schedule_id = #{scheduleId,jdbcType=BIGINT}
+          and status in (1, 2)
+        order by id desc
+        limit 1
+    </select>
+
+    <select id="selectMaxQueueNoByScheduleId" resultType="int">
+        select ifnull(max(queue_no), 0)
+        from appointment
+        where schedule_id = #{scheduleId,jdbcType=BIGINT}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from appointment
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="beginAppointmentDate != null">
+            and appointment_date &gt;= #{beginAppointmentDate,jdbcType=DATE}
+        </if>
+        <if test="endAppointmentDate != null">
+            and appointment_date &lt;= #{endAppointmentDate,jdbcType=DATE}
+        </if>
+        order by appointment_date desc, time_slot asc, id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from appointment
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="beginAppointmentDate != null">
+            and appointment_date &gt;= #{beginAppointmentDate,jdbcType=DATE}
+        </if>
+        <if test="endAppointmentDate != null">
+            and appointment_date &lt;= #{endAppointmentDate,jdbcType=DATE}
+        </if>
+    </select>
+</mapper>

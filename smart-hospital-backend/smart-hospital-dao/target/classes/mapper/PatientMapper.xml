@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.PatientMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.PatientPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userId" column="user_id" jdbcType="BIGINT"/>
+        <result property="patientNo" column="patient_no" jdbcType="VARCHAR"/>
+        <result property="patientName" column="patient_name" jdbcType="VARCHAR"/>
+        <result property="gender" column="gender" jdbcType="TINYINT"/>
+        <result property="birthDate" column="birth_date" jdbcType="DATE"/>
+        <result property="idCard" column="id_card" jdbcType="VARCHAR"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="address" column="address" jdbcType="VARCHAR"/>
+        <result property="bloodType" column="blood_type" jdbcType="VARCHAR"/>
+        <result property="emergencyContact" column="emergency_contact" jdbcType="VARCHAR"/>
+        <result property="emergencyPhone" column="emergency_phone" jdbcType="VARCHAR"/>
+        <result property="allergyHistory" column="allergy_history" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        user_id, patient_no, patient_name,
+        gender, birth_date, id_card,
+        phone, address, blood_type,
+        emergency_contact, emergency_phone, allergy_history,
+        status, create_time, update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into patient
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="patientNo != null">patient_no,</if>
+            <if test="patientName != null">patient_name,</if>
+            <if test="gender != null">gender,</if>
+            <if test="birthDate != null">birth_date,</if>
+            <if test="idCard != null">id_card,</if>
+            <if test="phone != null">phone,</if>
+            <if test="address != null">address,</if>
+            <if test="bloodType != null">blood_type,</if>
+            <if test="emergencyContact != null">emergency_contact,</if>
+            <if test="emergencyPhone != null">emergency_phone,</if>
+            <if test="allergyHistory != null">allergy_history,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="userId != null">#{userId,jdbcType=BIGINT},</if>
+            <if test="patientNo != null">#{patientNo,jdbcType=VARCHAR},</if>
+            <if test="patientName != null">#{patientName,jdbcType=VARCHAR},</if>
+            <if test="gender != null">#{gender,jdbcType=TINYINT},</if>
+            <if test="birthDate != null">#{birthDate,jdbcType=DATE},</if>
+            <if test="idCard != null">#{idCard,jdbcType=VARCHAR},</if>
+            <if test="phone != null">#{phone,jdbcType=VARCHAR},</if>
+            <if test="address != null">#{address,jdbcType=VARCHAR},</if>
+            <if test="bloodType != null">#{bloodType,jdbcType=VARCHAR},</if>
+            <if test="emergencyContact != null">#{emergencyContact,jdbcType=VARCHAR},</if>
+            <if test="emergencyPhone != null">#{emergencyPhone,jdbcType=VARCHAR},</if>
+            <if test="allergyHistory != null">#{allergyHistory,jdbcType=VARCHAR},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update patient
+        <set>
+            <if test="userId != null">user_id = #{userId,jdbcType=BIGINT},</if>
+            <if test="patientNo != null">patient_no = #{patientNo,jdbcType=VARCHAR},</if>
+            <if test="patientName != null">patient_name = #{patientName,jdbcType=VARCHAR},</if>
+            <if test="gender != null">gender = #{gender,jdbcType=TINYINT},</if>
+            <if test="birthDate != null">birth_date = #{birthDate,jdbcType=DATE},</if>
+            <if test="idCard != null">id_card = #{idCard,jdbcType=VARCHAR},</if>
+            <if test="phone != null">phone = #{phone,jdbcType=VARCHAR},</if>
+            <if test="address != null">address = #{address,jdbcType=VARCHAR},</if>
+            <if test="bloodType != null">blood_type = #{bloodType,jdbcType=VARCHAR},</if>
+            <if test="emergencyContact != null">emergency_contact = #{emergencyContact,jdbcType=VARCHAR},</if>
+            <if test="emergencyPhone != null">emergency_phone = #{emergencyPhone,jdbcType=VARCHAR},</if>
+            <if test="allergyHistory != null">allergy_history = #{allergyHistory,jdbcType=VARCHAR},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByUserId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where user_id = #{userId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByPatientNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where patient_no = #{patientNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectOneByIdCard" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where id_card = #{idCard,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectAllByStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where status = #{status,jdbcType=TINYINT}
+        order by id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                patient_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or patient_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or phone like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or id_card like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from patient
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                patient_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or patient_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or phone like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or id_card like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+    </select>
+</mapper>

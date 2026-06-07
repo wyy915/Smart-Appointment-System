@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.DoctorScheduleMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.DoctorSchedulePO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="doctorId" column="doctor_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="scheduleDate" column="schedule_date" jdbcType="DATE"/>
+        <result property="timeSlot" column="time_slot" jdbcType="TINYINT"/>
+        <result property="startTime" column="start_time" jdbcType="TIME"/>
+        <result property="endTime" column="end_time" jdbcType="TIME"/>
+        <result property="sourceTotal" column="source_total" jdbcType="INTEGER"/>
+        <result property="sourceUsed" column="source_used" jdbcType="INTEGER"/>
+        <result property="registrationFee" column="registration_fee" jdbcType="DECIMAL"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        doctor_id, department_id, schedule_date,
+        time_slot, start_time, end_time,
+        source_total, source_used, registration_fee,
+        status, remark, create_time,
+        update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into doctor_schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="doctorId != null">doctor_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="scheduleDate != null">schedule_date,</if>
+            <if test="timeSlot != null">time_slot,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="sourceTotal != null">source_total,</if>
+            <if test="sourceUsed != null">source_used,</if>
+            <if test="registrationFee != null">registration_fee,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">#{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="scheduleDate != null">#{scheduleDate,jdbcType=DATE},</if>
+            <if test="timeSlot != null">#{timeSlot,jdbcType=TINYINT},</if>
+            <if test="startTime != null">#{startTime,jdbcType=TIME},</if>
+            <if test="endTime != null">#{endTime,jdbcType=TIME},</if>
+            <if test="sourceTotal != null">#{sourceTotal,jdbcType=INTEGER},</if>
+            <if test="sourceUsed != null">#{sourceUsed,jdbcType=INTEGER},</if>
+            <if test="registrationFee != null">#{registrationFee,jdbcType=DECIMAL},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update doctor_schedule
+        <set>
+            <if test="doctorId != null">doctor_id = #{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="scheduleDate != null">schedule_date = #{scheduleDate,jdbcType=DATE},</if>
+            <if test="timeSlot != null">time_slot = #{timeSlot,jdbcType=TINYINT},</if>
+            <if test="startTime != null">start_time = #{startTime,jdbcType=TIME},</if>
+            <if test="endTime != null">end_time = #{endTime,jdbcType=TIME},</if>
+            <if test="sourceTotal != null">source_total = #{sourceTotal,jdbcType=INTEGER},</if>
+            <if test="sourceUsed != null">source_used = #{sourceUsed,jdbcType=INTEGER},</if>
+            <if test="registrationFee != null">registration_fee = #{registrationFee,jdbcType=DECIMAL},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="increaseSourceUsedIfAvailable">
+        update doctor_schedule
+        set source_used = source_used + 1,
+            update_time = now()
+        where id = #{id,jdbcType=BIGINT}
+          and status = 1
+          and source_used &lt; source_total
+    </update>
+
+    <update id="decreaseSourceUsedIfPossible">
+        update doctor_schedule
+        set source_used = source_used - 1,
+            update_time = now()
+        where id = #{id,jdbcType=BIGINT}
+          and source_used &gt; 0
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor_schedule
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByDoctorIdAndScheduleDateAndTimeSlot" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor_schedule
+        where doctor_id = #{doctorId,jdbcType=BIGINT}
+          and schedule_date = #{scheduleDate,jdbcType=DATE}
+          and time_slot = #{timeSlot,jdbcType=TINYINT}
+    </select>
+
+    <select id="selectAllByDepartmentIdAndScheduleDateAndStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor_schedule
+        where department_id = #{departmentId,jdbcType=BIGINT}
+          and schedule_date = #{scheduleDate,jdbcType=DATE}
+          and status = #{status,jdbcType=TINYINT}
+          and source_used &lt; source_total
+        order by time_slot asc, id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor_schedule
+        where 1 = 1
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="beginScheduleDate != null">
+            and schedule_date &gt;= #{beginScheduleDate,jdbcType=DATE}
+        </if>
+        <if test="endScheduleDate != null">
+            and schedule_date &lt;= #{endScheduleDate,jdbcType=DATE}
+        </if>
+        order by schedule_date asc, time_slot asc, id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from doctor_schedule
+        where 1 = 1
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="beginScheduleDate != null">
+            and schedule_date &gt;= #{beginScheduleDate,jdbcType=DATE}
+        </if>
+        <if test="endScheduleDate != null">
+            and schedule_date &lt;= #{endScheduleDate,jdbcType=DATE}
+        </if>
+    </select>
+</mapper>

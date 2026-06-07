@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.DoctorMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.DoctorPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userId" column="user_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="doctorCode" column="doctor_code" jdbcType="VARCHAR"/>
+        <result property="gender" column="gender" jdbcType="TINYINT"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="specialty" column="specialty" jdbcType="VARCHAR"/>
+        <result property="introduction" column="introduction" jdbcType="LONGVARCHAR"/>
+        <result property="outpatientStatus" column="outpatient_status" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        user_id, department_id, doctor_code,
+        gender, title, specialty,
+        introduction, outpatient_status, status,
+        create_time, update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into doctor
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="doctorCode != null">doctor_code,</if>
+            <if test="gender != null">gender,</if>
+            <if test="title != null">title,</if>
+            <if test="specialty != null">specialty,</if>
+            <if test="introduction != null">introduction,</if>
+            <if test="outpatientStatus != null">outpatient_status,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="userId != null">#{userId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="doctorCode != null">#{doctorCode,jdbcType=VARCHAR},</if>
+            <if test="gender != null">#{gender,jdbcType=TINYINT},</if>
+            <if test="title != null">#{title,jdbcType=VARCHAR},</if>
+            <if test="specialty != null">#{specialty,jdbcType=VARCHAR},</if>
+            <if test="introduction != null">#{introduction,jdbcType=LONGVARCHAR},</if>
+            <if test="outpatientStatus != null">#{outpatientStatus,jdbcType=TINYINT},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update doctor
+        <set>
+            <if test="userId != null">user_id = #{userId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="doctorCode != null">doctor_code = #{doctorCode,jdbcType=VARCHAR},</if>
+            <if test="gender != null">gender = #{gender,jdbcType=TINYINT},</if>
+            <if test="title != null">title = #{title,jdbcType=VARCHAR},</if>
+            <if test="specialty != null">specialty = #{specialty,jdbcType=VARCHAR},</if>
+            <if test="introduction != null">introduction = #{introduction,jdbcType=LONGVARCHAR},</if>
+            <if test="outpatientStatus != null">outpatient_status = #{outpatientStatus,jdbcType=TINYINT},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByUserId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor
+        where user_id = #{userId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByDoctorCode" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor
+        where doctor_code = #{doctorCode,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectAllByDepartmentIdAndStatus" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor
+        where department_id = #{departmentId,jdbcType=BIGINT}
+        and status = #{status,jdbcType=TINYINT}
+        order by id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from doctor
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                doctor_code like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or title like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or specialty like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or user_id in (
+                    select id
+                    from sys_user
+                    where real_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                )
+            )
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from doctor
+        where 1 = 1
+        <if test="keywords != null and keywords != ''">
+            and (
+                doctor_code like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or title like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or specialty like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or user_id in (
+                    select id
+                    from sys_user
+                    where real_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                )
+            )
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+    </select>
+</mapper>

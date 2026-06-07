@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.ChargeOrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.ChargeOrderPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="orderNo" column="order_no" jdbcType="VARCHAR"/>
+        <result property="appointmentId" column="appointment_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="doctorId" column="doctor_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="chargeType" column="charge_type" jdbcType="TINYINT"/>
+        <result property="orderAmount" column="order_amount" jdbcType="DECIMAL"/>
+        <result property="discountAmount" column="discount_amount" jdbcType="DECIMAL"/>
+        <result property="payableAmount" column="payable_amount" jdbcType="DECIMAL"/>
+        <result property="paidAmount" column="paid_amount" jdbcType="DECIMAL"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="cashierUserId" column="cashier_user_id" jdbcType="BIGINT"/>
+        <result property="payTime" column="pay_time" jdbcType="TIMESTAMP"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, order_no, appointment_id,
+        patient_id, doctor_id, department_id,
+        charge_type, order_amount, discount_amount,
+        payable_amount, paid_amount, status,
+        cashier_user_id, pay_time, remark,
+        create_time, update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into charge_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="appointmentId != null">appointment_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="doctorId != null">doctor_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="chargeType != null">charge_type,</if>
+            <if test="orderAmount != null">order_amount,</if>
+            <if test="discountAmount != null">discount_amount,</if>
+            <if test="payableAmount != null">payable_amount,</if>
+            <if test="paidAmount != null">paid_amount,</if>
+            <if test="status != null">status,</if>
+            <if test="cashierUserId != null">cashier_user_id,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="orderNo != null">#{orderNo,jdbcType=VARCHAR},</if>
+            <if test="appointmentId != null">#{appointmentId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">#{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="chargeType != null">#{chargeType,jdbcType=TINYINT},</if>
+            <if test="orderAmount != null">#{orderAmount,jdbcType=DECIMAL},</if>
+            <if test="discountAmount != null">#{discountAmount,jdbcType=DECIMAL},</if>
+            <if test="payableAmount != null">#{payableAmount,jdbcType=DECIMAL},</if>
+            <if test="paidAmount != null">#{paidAmount,jdbcType=DECIMAL},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="cashierUserId != null">#{cashierUserId,jdbcType=BIGINT},</if>
+            <if test="payTime != null">#{payTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update charge_order
+        <set>
+            <if test="orderNo != null">order_no = #{orderNo,jdbcType=VARCHAR},</if>
+            <if test="appointmentId != null">appointment_id = #{appointmentId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="chargeType != null">charge_type = #{chargeType,jdbcType=TINYINT},</if>
+            <if test="orderAmount != null">order_amount = #{orderAmount,jdbcType=DECIMAL},</if>
+            <if test="discountAmount != null">discount_amount = #{discountAmount,jdbcType=DECIMAL},</if>
+            <if test="payableAmount != null">payable_amount = #{payableAmount,jdbcType=DECIMAL},</if>
+            <if test="paidAmount != null">paid_amount = #{paidAmount,jdbcType=DECIMAL},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="cashierUserId != null">cashier_user_id = #{cashierUserId,jdbcType=BIGINT},</if>
+            <if test="payTime != null">pay_time = #{payTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from charge_order
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByOrderNo" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from charge_order
+        where order_no = #{orderNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectAllByAppointmentId" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from charge_order
+        where appointment_id = #{appointmentId,jdbcType=BIGINT}
+        order by id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from charge_order
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="chargeType != null">
+            and charge_type = #{chargeType,jdbcType=TINYINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from charge_order
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="chargeType != null">
+            and charge_type = #{chargeType,jdbcType=TINYINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>

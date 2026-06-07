@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.hospital.mapper.MedicalRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.hospital.pojo.MedicalRecordPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="recordNo" column="record_no" jdbcType="VARCHAR"/>
+        <result property="appointmentId" column="appointment_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="doctorId" column="doctor_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="chiefComplaint" column="chief_complaint" jdbcType="VARCHAR"/>
+        <result property="presentIllness" column="present_illness" jdbcType="LONGVARCHAR"/>
+        <result property="pastHistory" column="past_history" jdbcType="LONGVARCHAR"/>
+        <result property="allergyHistory" column="allergy_history" jdbcType="VARCHAR"/>
+        <result property="physicalExam" column="physical_exam" jdbcType="LONGVARCHAR"/>
+        <result property="preliminaryDiagnosis" column="preliminary_diagnosis" jdbcType="VARCHAR"/>
+        <result property="treatmentAdvice" column="treatment_advice" jdbcType="LONGVARCHAR"/>
+        <result property="visitTime" column="visit_time" jdbcType="TIMESTAMP"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, record_no, appointment_id,
+        patient_id, doctor_id, department_id,
+        chief_complaint, present_illness, past_history,
+        allergy_history, physical_exam, preliminary_diagnosis,
+        treatment_advice, visit_time, status,
+        create_time, update_time
+    </sql>
+
+    <insert id="insertSelective">
+        insert into medical_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="recordNo != null">record_no,</if>
+            <if test="appointmentId != null">appointment_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="doctorId != null">doctor_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="chiefComplaint != null">chief_complaint,</if>
+            <if test="presentIllness != null">present_illness,</if>
+            <if test="pastHistory != null">past_history,</if>
+            <if test="allergyHistory != null">allergy_history,</if>
+            <if test="physicalExam != null">physical_exam,</if>
+            <if test="preliminaryDiagnosis != null">preliminary_diagnosis,</if>
+            <if test="treatmentAdvice != null">treatment_advice,</if>
+            <if test="visitTime != null">visit_time,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="recordNo != null">#{recordNo,jdbcType=VARCHAR},</if>
+            <if test="appointmentId != null">#{appointmentId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">#{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="chiefComplaint != null">#{chiefComplaint,jdbcType=VARCHAR},</if>
+            <if test="presentIllness != null">#{presentIllness,jdbcType=LONGVARCHAR},</if>
+            <if test="pastHistory != null">#{pastHistory,jdbcType=LONGVARCHAR},</if>
+            <if test="allergyHistory != null">#{allergyHistory,jdbcType=VARCHAR},</if>
+            <if test="physicalExam != null">#{physicalExam,jdbcType=LONGVARCHAR},</if>
+            <if test="preliminaryDiagnosis != null">#{preliminaryDiagnosis,jdbcType=VARCHAR},</if>
+            <if test="treatmentAdvice != null">#{treatmentAdvice,jdbcType=LONGVARCHAR},</if>
+            <if test="visitTime != null">#{visitTime,jdbcType=TIMESTAMP},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update medical_record
+        <set>
+            <if test="recordNo != null">record_no = #{recordNo,jdbcType=VARCHAR},</if>
+            <if test="appointmentId != null">appointment_id = #{appointmentId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="chiefComplaint != null">chief_complaint = #{chiefComplaint,jdbcType=VARCHAR},</if>
+            <if test="presentIllness != null">present_illness = #{presentIllness,jdbcType=LONGVARCHAR},</if>
+            <if test="pastHistory != null">past_history = #{pastHistory,jdbcType=LONGVARCHAR},</if>
+            <if test="allergyHistory != null">allergy_history = #{allergyHistory,jdbcType=VARCHAR},</if>
+            <if test="physicalExam != null">physical_exam = #{physicalExam,jdbcType=LONGVARCHAR},</if>
+            <if test="preliminaryDiagnosis != null">preliminary_diagnosis = #{preliminaryDiagnosis,jdbcType=VARCHAR},</if>
+            <if test="treatmentAdvice != null">treatment_advice = #{treatmentAdvice,jdbcType=LONGVARCHAR},</if>
+            <if test="visitTime != null">visit_time = #{visitTime,jdbcType=TIMESTAMP},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from medical_record
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByAppointmentId" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from medical_record
+        where appointment_id = #{appointmentId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectAllByPatientId" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from medical_record
+        where patient_id = #{patientId,jdbcType=BIGINT}
+        order by visit_time desc, id desc
+    </select>
+
+    <select id="selectAllByDoctorId" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from medical_record
+        where doctor_id = #{doctorId,jdbcType=BIGINT}
+        order by visit_time desc, id desc
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from medical_record
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="doctorId != null">
+            and doctor_id = #{doctorId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                record_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or preliminary_diagnosis like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or chief_complaint like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        order by visit_time desc, id desc
+    </select>
+</mapper>
