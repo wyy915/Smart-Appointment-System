@@ -23,6 +23,10 @@ public enum BaseBizCodeEnum implements ErrorCodeEnum {
      */
     COMMON_ERROR(1001, "参数异常"),
     /**
+     * 无权限
+     */
+    NOT_PERMISSION(1002, "无权限"),
+    /**
      * 未登录
      */
     NOT_LOGIN(999, "未登录"),

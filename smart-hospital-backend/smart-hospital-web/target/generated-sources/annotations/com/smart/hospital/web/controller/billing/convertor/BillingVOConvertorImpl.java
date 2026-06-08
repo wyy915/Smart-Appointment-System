@@ -10,7 +10,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:53+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class BillingVOConvertorImpl implements BillingVOConvertor {
@@ -23,21 +23,21 @@ public class BillingVOConvertorImpl implements BillingVOConvertor {
 
         ChargeOrderVO chargeOrderVO = new ChargeOrderVO();
 
-        chargeOrderVO.setAppointmentId( po.getAppointmentId() );
-        chargeOrderVO.setCashierUserId( po.getCashierUserId() );
-        chargeOrderVO.setChargeType( po.getChargeType() );
-        chargeOrderVO.setDepartmentId( po.getDepartmentId() );
-        chargeOrderVO.setDiscountAmount( po.getDiscountAmount() );
-        chargeOrderVO.setDoctorId( po.getDoctorId() );
         chargeOrderVO.setId( po.getId() );
-        chargeOrderVO.setOrderAmount( po.getOrderAmount() );
         chargeOrderVO.setOrderNo( po.getOrderNo() );
-        chargeOrderVO.setPaidAmount( po.getPaidAmount() );
+        chargeOrderVO.setAppointmentId( po.getAppointmentId() );
         chargeOrderVO.setPatientId( po.getPatientId() );
-        chargeOrderVO.setPayTime( po.getPayTime() );
+        chargeOrderVO.setDoctorId( po.getDoctorId() );
+        chargeOrderVO.setDepartmentId( po.getDepartmentId() );
+        chargeOrderVO.setChargeType( po.getChargeType() );
+        chargeOrderVO.setOrderAmount( po.getOrderAmount() );
+        chargeOrderVO.setDiscountAmount( po.getDiscountAmount() );
         chargeOrderVO.setPayableAmount( po.getPayableAmount() );
-        chargeOrderVO.setRemark( po.getRemark() );
+        chargeOrderVO.setPaidAmount( po.getPaidAmount() );
         chargeOrderVO.setStatus( po.getStatus() );
+        chargeOrderVO.setCashierUserId( po.getCashierUserId() );
+        chargeOrderVO.setPayTime( po.getPayTime() );
+        chargeOrderVO.setRemark( po.getRemark() );
 
         return chargeOrderVO;
     }
@@ -64,18 +64,18 @@ public class BillingVOConvertorImpl implements BillingVOConvertor {
 
         PaymentRecordVO paymentRecordVO = new PaymentRecordVO();
 
-        paymentRecordVO.setAppointmentId( po.getAppointmentId() );
-        paymentRecordVO.setCashierUserId( po.getCashierUserId() );
-        paymentRecordVO.setChargeOrderId( po.getChargeOrderId() );
         paymentRecordVO.setId( po.getId() );
-        paymentRecordVO.setPatientId( po.getPatientId() );
-        paymentRecordVO.setPayAmount( po.getPayAmount() );
-        paymentRecordVO.setPayMethod( po.getPayMethod() );
-        paymentRecordVO.setPayTime( po.getPayTime() );
         paymentRecordVO.setPaymentNo( po.getPaymentNo() );
+        paymentRecordVO.setChargeOrderId( po.getChargeOrderId() );
+        paymentRecordVO.setAppointmentId( po.getAppointmentId() );
+        paymentRecordVO.setPatientId( po.getPatientId() );
+        paymentRecordVO.setPayMethod( po.getPayMethod() );
+        paymentRecordVO.setPayAmount( po.getPayAmount() );
         paymentRecordVO.setPaymentStatus( po.getPaymentStatus() );
-        paymentRecordVO.setRemark( po.getRemark() );
         paymentRecordVO.setTransactionNo( po.getTransactionNo() );
+        paymentRecordVO.setCashierUserId( po.getCashierUserId() );
+        paymentRecordVO.setPayTime( po.getPayTime() );
+        paymentRecordVO.setRemark( po.getRemark() );
 
         return paymentRecordVO;
     }

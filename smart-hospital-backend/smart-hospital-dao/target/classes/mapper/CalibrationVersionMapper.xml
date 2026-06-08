@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.surgery.mapper.CalibrationVersionMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.surgery.pojo.CalibrationVersionPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="calibrationRecordId" column="calibration_record_id" jdbcType="BIGINT"/>
+        <result property="versionNo" column="version_no" jdbcType="INTEGER"/>
+        <result property="sourceVersionId" column="source_version_id" jdbcType="BIGINT"/>
+        <result property="parameterSnapshot" column="parameter_snapshot" jdbcType="LONGVARCHAR"/>
+        <result property="parameterHash" column="parameter_hash" jdbcType="CHAR"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="isCurrent" column="is_current" jdbcType="TINYINT"/>
+        <result property="createdBy" column="created_by" jdbcType="BIGINT"/>
+        <result property="publishedBy" column="published_by" jdbcType="BIGINT"/>
+        <result property="publishedTime" column="published_time" jdbcType="TIMESTAMP"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, calibration_record_id, version_no, source_version_id,
+        parameter_snapshot, parameter_hash, status, is_current,
+        created_by, published_by, published_time, remark,
+        create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into calibration_version
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="calibrationRecordId != null">calibration_record_id,</if>
+            <if test="versionNo != null">version_no,</if>
+            <if test="sourceVersionId != null">source_version_id,</if>
+            <if test="parameterSnapshot != null">parameter_snapshot,</if>
+            <if test="parameterHash != null">parameter_hash,</if>
+            <if test="status != null">status,</if>
+            <if test="isCurrent != null">is_current,</if>
+            <if test="createdBy != null">created_by,</if>
+            <if test="publishedBy != null">published_by,</if>
+            <if test="publishedTime != null">published_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="calibrationRecordId != null">#{calibrationRecordId,jdbcType=BIGINT},</if>
+            <if test="versionNo != null">#{versionNo,jdbcType=INTEGER},</if>
+            <if test="sourceVersionId != null">#{sourceVersionId,jdbcType=BIGINT},</if>
+            <if test="parameterSnapshot != null">#{parameterSnapshot,jdbcType=LONGVARCHAR},</if>
+            <if test="parameterHash != null">#{parameterHash,jdbcType=CHAR},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="isCurrent != null">#{isCurrent,jdbcType=TINYINT},</if>
+            <if test="createdBy != null">#{createdBy,jdbcType=BIGINT},</if>
+            <if test="publishedBy != null">#{publishedBy,jdbcType=BIGINT},</if>
+            <if test="publishedTime != null">#{publishedTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update calibration_version
+        <set>
+            <if test="calibrationRecordId != null">calibration_record_id = #{calibrationRecordId,jdbcType=BIGINT},</if>
+            <if test="versionNo != null">version_no = #{versionNo,jdbcType=INTEGER},</if>
+            <if test="sourceVersionId != null">source_version_id = #{sourceVersionId,jdbcType=BIGINT},</if>
+            <if test="parameterSnapshot != null">parameter_snapshot = #{parameterSnapshot,jdbcType=LONGVARCHAR},</if>
+            <if test="parameterHash != null">parameter_hash = #{parameterHash,jdbcType=CHAR},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="isCurrent != null">is_current = #{isCurrent,jdbcType=TINYINT},</if>
+            <if test="createdBy != null">created_by = #{createdBy,jdbcType=BIGINT},</if>
+            <if test="publishedBy != null">published_by = #{publishedBy,jdbcType=BIGINT},</if>
+            <if test="publishedTime != null">published_time = #{publishedTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="clearCurrentByCalibrationRecordId">
+        update calibration_version
+        set is_current = 0,
+            update_time = now()
+        where calibration_record_id = #{calibrationRecordId,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_version
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByRecordIdAndVersionNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_version
+        where calibration_record_id = #{calibrationRecordId,jdbcType=BIGINT}
+          and version_no = #{versionNo,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectMaxVersionNoByRecordId" resultType="int">
+        select ifnull(max(version_no), 0)
+        from calibration_version
+        where calibration_record_id = #{calibrationRecordId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectAllByCalibrationRecordId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_version
+        where calibration_record_id = #{calibrationRecordId,jdbcType=BIGINT}
+        order by version_no desc, id desc
+    </select>
+</mapper>

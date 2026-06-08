@@ -7,7 +7,7 @@ spring:
   application:
     name: smart-hospital-web
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/hospital_resume_v1?allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF8&useSSL=false&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://127.0.0.1:3306/surgical_robot_support_v1?allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF8&useSSL=false&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai
     username: root
     password: wyy915728
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -53,3 +53,11 @@ mybatis:
 
 logging:
   config: classpath:log4j2.xml
+
+feature:
+  legacy-outpatient:
+    enabled: false
+
+app:
+  storage:
+    local-root: uploads/surgical-robot

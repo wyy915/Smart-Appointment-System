@@ -11,6 +11,7 @@ import com.smart.hospital.web.controller.report.vo.ReportDateRangeReqVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,6 +22,7 @@ import java.util.List;
 @RequestMapping("report")
 @Api(tags = "报表接口")
 @LoginRequired
+@ConditionalOnProperty(name = "feature.legacy-outpatient.enabled", havingValue = "true")
 public class ReportController {
 
     @Autowired

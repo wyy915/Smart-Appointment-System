@@ -9,7 +9,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:53+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class PatientVOConvertorImpl implements PatientVOConvertor {
@@ -48,22 +48,22 @@ public class PatientVOConvertorImpl implements PatientVOConvertor {
 
         PatientVO patientVO = new PatientVO();
 
-        patientVO.setAddress( po.getAddress() );
-        patientVO.setAllergyHistory( po.getAllergyHistory() );
+        patientVO.setId( po.getId() );
+        patientVO.setUserId( po.getUserId() );
+        patientVO.setPatientNo( po.getPatientNo() );
+        patientVO.setPatientName( po.getPatientName() );
+        patientVO.setGender( po.getGender() );
         patientVO.setBirthDate( po.getBirthDate() );
+        patientVO.setIdCard( po.getIdCard() );
+        patientVO.setPhone( po.getPhone() );
+        patientVO.setAddress( po.getAddress() );
         patientVO.setBloodType( po.getBloodType() );
-        patientVO.setCreateTime( po.getCreateTime() );
         patientVO.setEmergencyContact( po.getEmergencyContact() );
         patientVO.setEmergencyPhone( po.getEmergencyPhone() );
-        patientVO.setGender( po.getGender() );
-        patientVO.setId( po.getId() );
-        patientVO.setIdCard( po.getIdCard() );
-        patientVO.setPatientName( po.getPatientName() );
-        patientVO.setPatientNo( po.getPatientNo() );
-        patientVO.setPhone( po.getPhone() );
+        patientVO.setAllergyHistory( po.getAllergyHistory() );
         patientVO.setStatus( po.getStatus() );
+        patientVO.setCreateTime( po.getCreateTime() );
         patientVO.setUpdateTime( po.getUpdateTime() );
-        patientVO.setUserId( po.getUserId() );
 
         return patientVO;
     }

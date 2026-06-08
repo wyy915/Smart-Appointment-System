@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.surgery.mapper.SurgicalPlanMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.surgery.pojo.SurgicalPlanPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="planNo" column="plan_no" jdbcType="VARCHAR"/>
+        <result property="caseId" column="case_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="planName" column="plan_name" jdbcType="VARCHAR"/>
+        <result property="planType" column="plan_type" jdbcType="TINYINT"/>
+        <result property="currentVersionId" column="current_version_id" jdbcType="BIGINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="ownerUserId" column="owner_user_id" jdbcType="BIGINT"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, plan_no, case_id, patient_id,
+        plan_name, plan_type, current_version_id,
+        status, owner_user_id, remark, create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into surgical_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="planNo != null">plan_no,</if>
+            <if test="caseId != null">case_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="planName != null">plan_name,</if>
+            <if test="planType != null">plan_type,</if>
+            <if test="currentVersionId != null">current_version_id,</if>
+            <if test="status != null">status,</if>
+            <if test="ownerUserId != null">owner_user_id,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="planNo != null">#{planNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">#{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="planName != null">#{planName,jdbcType=VARCHAR},</if>
+            <if test="planType != null">#{planType,jdbcType=TINYINT},</if>
+            <if test="currentVersionId != null">#{currentVersionId,jdbcType=BIGINT},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="ownerUserId != null">#{ownerUserId,jdbcType=BIGINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update surgical_plan
+        <set>
+            <if test="planNo != null">plan_no = #{planNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">case_id = #{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="planName != null">plan_name = #{planName,jdbcType=VARCHAR},</if>
+            <if test="planType != null">plan_type = #{planType,jdbcType=TINYINT},</if>
+            <if test="currentVersionId != null">current_version_id = #{currentVersionId,jdbcType=BIGINT},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="ownerUserId != null">owner_user_id = #{ownerUserId,jdbcType=BIGINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from surgical_plan
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByPlanNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from surgical_plan
+        where plan_no = #{planNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from surgical_plan
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="planType != null">
+            and plan_type = #{planType,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                plan_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or plan_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or remark like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from surgical_plan
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="planType != null">
+            and plan_type = #{planType,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                plan_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or plan_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or remark like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+    </select>
+</mapper>

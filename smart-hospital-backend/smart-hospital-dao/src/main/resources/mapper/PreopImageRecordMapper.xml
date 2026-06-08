@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.clinical.mapper.PreopImageRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.clinical.pojo.PreopImageRecordPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="imageRecordNo" column="image_record_no" jdbcType="VARCHAR"/>
+        <result property="caseId" column="case_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="modality" column="modality" jdbcType="VARCHAR"/>
+        <result property="bodyPart" column="body_part" jdbcType="VARCHAR"/>
+        <result property="acquisitionTime" column="acquisition_time" jdbcType="TIMESTAMP"/>
+        <result property="sourceHospital" column="source_hospital" jdbcType="VARCHAR"/>
+        <result property="studyUid" column="study_uid" jdbcType="VARCHAR"/>
+        <result property="seriesUid" column="series_uid" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, image_record_no, case_id, patient_id,
+        modality, body_part, acquisition_time, source_hospital,
+        study_uid, series_uid, status, remark, create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into preop_image_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="imageRecordNo != null">image_record_no,</if>
+            <if test="caseId != null">case_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="modality != null">modality,</if>
+            <if test="bodyPart != null">body_part,</if>
+            <if test="acquisitionTime != null">acquisition_time,</if>
+            <if test="sourceHospital != null">source_hospital,</if>
+            <if test="studyUid != null">study_uid,</if>
+            <if test="seriesUid != null">series_uid,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="imageRecordNo != null">#{imageRecordNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">#{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="modality != null">#{modality,jdbcType=VARCHAR},</if>
+            <if test="bodyPart != null">#{bodyPart,jdbcType=VARCHAR},</if>
+            <if test="acquisitionTime != null">#{acquisitionTime,jdbcType=TIMESTAMP},</if>
+            <if test="sourceHospital != null">#{sourceHospital,jdbcType=VARCHAR},</if>
+            <if test="studyUid != null">#{studyUid,jdbcType=VARCHAR},</if>
+            <if test="seriesUid != null">#{seriesUid,jdbcType=VARCHAR},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update preop_image_record
+        <set>
+            <if test="imageRecordNo != null">image_record_no = #{imageRecordNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">case_id = #{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="modality != null">modality = #{modality,jdbcType=VARCHAR},</if>
+            <if test="bodyPart != null">body_part = #{bodyPart,jdbcType=VARCHAR},</if>
+            <if test="acquisitionTime != null">acquisition_time = #{acquisitionTime,jdbcType=TIMESTAMP},</if>
+            <if test="sourceHospital != null">source_hospital = #{sourceHospital,jdbcType=VARCHAR},</if>
+            <if test="studyUid != null">study_uid = #{studyUid,jdbcType=VARCHAR},</if>
+            <if test="seriesUid != null">series_uid = #{seriesUid,jdbcType=VARCHAR},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from preop_image_record
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByImageRecordNo" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from preop_image_record
+        where image_record_no = #{imageRecordNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from preop_image_record
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="modality != null and modality != ''">
+            and modality = #{modality,jdbcType=VARCHAR}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                image_record_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or body_part like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or source_hospital like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or study_uid like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or series_uid like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from preop_image_record
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="modality != null and modality != ''">
+            and modality = #{modality,jdbcType=VARCHAR}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                image_record_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or body_part like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or source_hospital like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or study_uid like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or series_uid like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+    </select>
+</mapper>

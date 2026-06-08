@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.clinical.mapper.PatientCaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.clinical.pojo.PatientCasePO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="caseNo" column="case_no" jdbcType="VARCHAR"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="departmentId" column="department_id" jdbcType="BIGINT"/>
+        <result property="attendingDoctorId" column="attending_doctor_id" jdbcType="BIGINT"/>
+        <result property="responsibleEngineerId" column="responsible_engineer_id" jdbcType="BIGINT"/>
+        <result property="caseType" column="case_type" jdbcType="TINYINT"/>
+        <result property="chiefComplaint" column="chief_complaint" jdbcType="VARCHAR"/>
+        <result property="preliminaryDiagnosis" column="preliminary_diagnosis" jdbcType="VARCHAR"/>
+        <result property="plannedSurgeryName" column="planned_surgery_name" jdbcType="VARCHAR"/>
+        <result property="caseStatus" column="case_status" jdbcType="TINYINT"/>
+        <result property="currentPlanVersionId" column="current_plan_version_id" jdbcType="BIGINT"/>
+        <result property="currentCalibrationVersionId" column="current_calibration_version_id" jdbcType="BIGINT"/>
+        <result property="plannedSurgeryTime" column="planned_surgery_time" jdbcType="TIMESTAMP"/>
+        <result property="actualSurgeryTime" column="actual_surgery_time" jdbcType="TIMESTAMP"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, case_no, patient_id, department_id,
+        attending_doctor_id, responsible_engineer_id, case_type,
+        chief_complaint, preliminary_diagnosis, planned_surgery_name,
+        case_status, current_plan_version_id, current_calibration_version_id,
+        planned_surgery_time, actual_surgery_time, remark,
+        create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into patient_case
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="caseNo != null">case_no,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="attendingDoctorId != null">attending_doctor_id,</if>
+            <if test="responsibleEngineerId != null">responsible_engineer_id,</if>
+            <if test="caseType != null">case_type,</if>
+            <if test="chiefComplaint != null">chief_complaint,</if>
+            <if test="preliminaryDiagnosis != null">preliminary_diagnosis,</if>
+            <if test="plannedSurgeryName != null">planned_surgery_name,</if>
+            <if test="caseStatus != null">case_status,</if>
+            <if test="currentPlanVersionId != null">current_plan_version_id,</if>
+            <if test="currentCalibrationVersionId != null">current_calibration_version_id,</if>
+            <if test="plannedSurgeryTime != null">planned_surgery_time,</if>
+            <if test="actualSurgeryTime != null">actual_surgery_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="caseNo != null">#{caseNo,jdbcType=VARCHAR},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">#{departmentId,jdbcType=BIGINT},</if>
+            <if test="attendingDoctorId != null">#{attendingDoctorId,jdbcType=BIGINT},</if>
+            <if test="responsibleEngineerId != null">#{responsibleEngineerId,jdbcType=BIGINT},</if>
+            <if test="caseType != null">#{caseType,jdbcType=TINYINT},</if>
+            <if test="chiefComplaint != null">#{chiefComplaint,jdbcType=VARCHAR},</if>
+            <if test="preliminaryDiagnosis != null">#{preliminaryDiagnosis,jdbcType=VARCHAR},</if>
+            <if test="plannedSurgeryName != null">#{plannedSurgeryName,jdbcType=VARCHAR},</if>
+            <if test="caseStatus != null">#{caseStatus,jdbcType=TINYINT},</if>
+            <if test="currentPlanVersionId != null">#{currentPlanVersionId,jdbcType=BIGINT},</if>
+            <if test="currentCalibrationVersionId != null">#{currentCalibrationVersionId,jdbcType=BIGINT},</if>
+            <if test="plannedSurgeryTime != null">#{plannedSurgeryTime,jdbcType=TIMESTAMP},</if>
+            <if test="actualSurgeryTime != null">#{actualSurgeryTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update patient_case
+        <set>
+            <if test="caseNo != null">case_no = #{caseNo,jdbcType=VARCHAR},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="departmentId != null">department_id = #{departmentId,jdbcType=BIGINT},</if>
+            <if test="attendingDoctorId != null">attending_doctor_id = #{attendingDoctorId,jdbcType=BIGINT},</if>
+            <if test="responsibleEngineerId != null">responsible_engineer_id = #{responsibleEngineerId,jdbcType=BIGINT},</if>
+            <if test="caseType != null">case_type = #{caseType,jdbcType=TINYINT},</if>
+            <if test="chiefComplaint != null">chief_complaint = #{chiefComplaint,jdbcType=VARCHAR},</if>
+            <if test="preliminaryDiagnosis != null">preliminary_diagnosis = #{preliminaryDiagnosis,jdbcType=VARCHAR},</if>
+            <if test="plannedSurgeryName != null">planned_surgery_name = #{plannedSurgeryName,jdbcType=VARCHAR},</if>
+            <if test="caseStatus != null">case_status = #{caseStatus,jdbcType=TINYINT},</if>
+            <if test="currentPlanVersionId != null">current_plan_version_id = #{currentPlanVersionId,jdbcType=BIGINT},</if>
+            <if test="currentCalibrationVersionId != null">current_calibration_version_id = #{currentCalibrationVersionId,jdbcType=BIGINT},</if>
+            <if test="plannedSurgeryTime != null">planned_surgery_time = #{plannedSurgeryTime,jdbcType=TIMESTAMP},</if>
+            <if test="actualSurgeryTime != null">actual_surgery_time = #{actualSurgeryTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient_case
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByCaseNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient_case
+        where case_no = #{caseNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from patient_case
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="attendingDoctorId != null">
+            and attending_doctor_id = #{attendingDoctorId,jdbcType=BIGINT}
+        </if>
+        <if test="responsibleEngineerId != null">
+            and responsible_engineer_id = #{responsibleEngineerId,jdbcType=BIGINT}
+        </if>
+        <if test="caseStatus != null">
+            and case_status = #{caseStatus,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                case_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or planned_surgery_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or chief_complaint like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or preliminary_diagnosis like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from patient_case
+        where 1 = 1
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="departmentId != null">
+            and department_id = #{departmentId,jdbcType=BIGINT}
+        </if>
+        <if test="attendingDoctorId != null">
+            and attending_doctor_id = #{attendingDoctorId,jdbcType=BIGINT}
+        </if>
+        <if test="responsibleEngineerId != null">
+            and responsible_engineer_id = #{responsibleEngineerId,jdbcType=BIGINT}
+        </if>
+        <if test="caseStatus != null">
+            and case_status = #{caseStatus,jdbcType=TINYINT}
+        </if>
+        <if test="keywords != null and keywords != ''">
+            and (
+                case_no like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or planned_surgery_name like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or chief_complaint like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+                or preliminary_diagnosis like concat('%', #{keywords,jdbcType=VARCHAR}, '%')
+            )
+        </if>
+    </select>
+</mapper>

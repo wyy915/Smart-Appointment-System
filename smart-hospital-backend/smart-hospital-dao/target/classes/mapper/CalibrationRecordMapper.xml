@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.surgery.mapper.CalibrationRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.surgery.pojo.CalibrationRecordPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="calibrationNo" column="calibration_no" jdbcType="VARCHAR"/>
+        <result property="caseId" column="case_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="robotDeviceCode" column="robot_device_code" jdbcType="VARCHAR"/>
+        <result property="calibrationType" column="calibration_type" jdbcType="TINYINT"/>
+        <result property="currentVersionId" column="current_version_id" jdbcType="BIGINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="operatorId" column="operator_id" jdbcType="BIGINT"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, calibration_no, case_id, patient_id,
+        robot_device_code, calibration_type, current_version_id,
+        status, operator_id, remark, create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into calibration_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="calibrationNo != null">calibration_no,</if>
+            <if test="caseId != null">case_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="robotDeviceCode != null">robot_device_code,</if>
+            <if test="calibrationType != null">calibration_type,</if>
+            <if test="currentVersionId != null">current_version_id,</if>
+            <if test="status != null">status,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="calibrationNo != null">#{calibrationNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">#{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="robotDeviceCode != null">#{robotDeviceCode,jdbcType=VARCHAR},</if>
+            <if test="calibrationType != null">#{calibrationType,jdbcType=TINYINT},</if>
+            <if test="currentVersionId != null">#{currentVersionId,jdbcType=BIGINT},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update calibration_record
+        <set>
+            <if test="calibrationNo != null">calibration_no = #{calibrationNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">case_id = #{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="robotDeviceCode != null">robot_device_code = #{robotDeviceCode,jdbcType=VARCHAR},</if>
+            <if test="calibrationType != null">calibration_type = #{calibrationType,jdbcType=TINYINT},</if>
+            <if test="currentVersionId != null">current_version_id = #{currentVersionId,jdbcType=BIGINT},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="operatorId != null">operator_id = #{operatorId,jdbcType=BIGINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_record
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneByCalibrationNo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_record
+        where calibration_no = #{calibrationNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from calibration_record
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="calibrationType != null">
+            and calibration_type = #{calibrationType,jdbcType=TINYINT}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from calibration_record
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="calibrationType != null">
+            and calibration_type = #{calibrationType,jdbcType=TINYINT}
+        </if>
+    </select>
+</mapper>

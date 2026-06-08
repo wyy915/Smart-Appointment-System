@@ -9,7 +9,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:53+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class DoctorScheduleVOConvertorImpl implements DoctorScheduleVOConvertor {
@@ -46,19 +46,19 @@ public class DoctorScheduleVOConvertorImpl implements DoctorScheduleVOConvertor 
 
         DoctorScheduleVO doctorScheduleVO = new DoctorScheduleVO();
 
-        doctorScheduleVO.setCreateTime( po.getCreateTime() );
-        doctorScheduleVO.setDepartmentId( po.getDepartmentId() );
-        doctorScheduleVO.setDoctorId( po.getDoctorId() );
-        doctorScheduleVO.setEndTime( po.getEndTime() );
         doctorScheduleVO.setId( po.getId() );
-        doctorScheduleVO.setRegistrationFee( po.getRegistrationFee() );
-        doctorScheduleVO.setRemark( po.getRemark() );
+        doctorScheduleVO.setDoctorId( po.getDoctorId() );
+        doctorScheduleVO.setDepartmentId( po.getDepartmentId() );
         doctorScheduleVO.setScheduleDate( po.getScheduleDate() );
+        doctorScheduleVO.setTimeSlot( po.getTimeSlot() );
+        doctorScheduleVO.setStartTime( po.getStartTime() );
+        doctorScheduleVO.setEndTime( po.getEndTime() );
         doctorScheduleVO.setSourceTotal( po.getSourceTotal() );
         doctorScheduleVO.setSourceUsed( po.getSourceUsed() );
-        doctorScheduleVO.setStartTime( po.getStartTime() );
+        doctorScheduleVO.setRegistrationFee( po.getRegistrationFee() );
         doctorScheduleVO.setStatus( po.getStatus() );
-        doctorScheduleVO.setTimeSlot( po.getTimeSlot() );
+        doctorScheduleVO.setRemark( po.getRemark() );
+        doctorScheduleVO.setCreateTime( po.getCreateTime() );
         doctorScheduleVO.setUpdateTime( po.getUpdateTime() );
 
         return doctorScheduleVO;

@@ -39,6 +39,12 @@ public class SystemRoleService {
         return sysRoleMapper.selectRoles(roleIds);
     }
 
+    public List<String> getRoleCodesByUserId(Long userId) {
+        return getRolesByUserId(userId).stream()
+                .map(SysRolePO::getRoleCode)
+                .collect(Collectors.toList());
+    }
+
     @Transactional(rollbackFor = Exception.class)
     public Boolean bindUserRoles(Long userId, List<Long> roleIds) {
         CheckUtil.Biz.INSTANCE.noNull(userId, "用户不能为空");

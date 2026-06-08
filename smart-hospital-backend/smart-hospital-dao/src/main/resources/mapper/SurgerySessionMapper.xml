@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.surgery.mapper.SurgerySessionMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.surgery.pojo.SurgerySessionPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="sessionNo" column="session_no" jdbcType="VARCHAR"/>
+        <result property="caseId" column="case_id" jdbcType="BIGINT"/>
+        <result property="patientId" column="patient_id" jdbcType="BIGINT"/>
+        <result property="planVersionId" column="plan_version_id" jdbcType="BIGINT"/>
+        <result property="calibrationVersionId" column="calibration_version_id" jdbcType="BIGINT"/>
+        <result property="sessionType" column="session_type" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
+        <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+        <result property="operatorId" column="operator_id" jdbcType="BIGINT"/>
+        <result property="surgeonId" column="surgeon_id" jdbcType="BIGINT"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, session_no, case_id, patient_id,
+        plan_version_id, calibration_version_id, session_type,
+        status, start_time, end_time, operator_id, surgeon_id,
+        remark, create_time, update_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into surgery_session
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="sessionNo != null">session_no,</if>
+            <if test="caseId != null">case_id,</if>
+            <if test="patientId != null">patient_id,</if>
+            <if test="planVersionId != null">plan_version_id,</if>
+            <if test="calibrationVersionId != null">calibration_version_id,</if>
+            <if test="sessionType != null">session_type,</if>
+            <if test="status != null">status,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="surgeonId != null">surgeon_id,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="sessionNo != null">#{sessionNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">#{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">#{patientId,jdbcType=BIGINT},</if>
+            <if test="planVersionId != null">#{planVersionId,jdbcType=BIGINT},</if>
+            <if test="calibrationVersionId != null">#{calibrationVersionId,jdbcType=BIGINT},</if>
+            <if test="sessionType != null">#{sessionType,jdbcType=TINYINT},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+            <if test="startTime != null">#{startTime,jdbcType=TIMESTAMP},</if>
+            <if test="endTime != null">#{endTime,jdbcType=TIMESTAMP},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+            <if test="surgeonId != null">#{surgeonId,jdbcType=BIGINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+            <if test="updateTime != null">#{updateTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSelective">
+        update surgery_session
+        <set>
+            <if test="sessionNo != null">session_no = #{sessionNo,jdbcType=VARCHAR},</if>
+            <if test="caseId != null">case_id = #{caseId,jdbcType=BIGINT},</if>
+            <if test="patientId != null">patient_id = #{patientId,jdbcType=BIGINT},</if>
+            <if test="planVersionId != null">plan_version_id = #{planVersionId,jdbcType=BIGINT},</if>
+            <if test="calibrationVersionId != null">calibration_version_id = #{calibrationVersionId,jdbcType=BIGINT},</if>
+            <if test="sessionType != null">session_type = #{sessionType,jdbcType=TINYINT},</if>
+            <if test="status != null">status = #{status,jdbcType=TINYINT},</if>
+            <if test="startTime != null">start_time = #{startTime,jdbcType=TIMESTAMP},</if>
+            <if test="endTime != null">end_time = #{endTime,jdbcType=TIMESTAMP},</if>
+            <if test="operatorId != null">operator_id = #{operatorId,jdbcType=BIGINT},</if>
+            <if test="surgeonId != null">surgeon_id = #{surgeonId,jdbcType=BIGINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+            <if test="updateTime != null">update_time = #{updateTime,jdbcType=TIMESTAMP},</if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from surgery_session
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectOneBySessionNo" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from surgery_session
+        where session_no = #{sessionNo,jdbcType=VARCHAR}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from surgery_session
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="sessionType != null">
+            and session_type = #{sessionType,jdbcType=TINYINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="operatorId != null">
+            and operator_id = #{operatorId,jdbcType=BIGINT}
+        </if>
+        <if test="surgeonId != null">
+            and surgeon_id = #{surgeonId,jdbcType=BIGINT}
+        </if>
+        <if test="beginStartTime != null">
+            and start_time &gt;= #{beginStartTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endStartTime != null">
+            and start_time &lt;= #{endStartTime,jdbcType=TIMESTAMP}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from surgery_session
+        where 1 = 1
+        <if test="caseId != null">
+            and case_id = #{caseId,jdbcType=BIGINT}
+        </if>
+        <if test="patientId != null">
+            and patient_id = #{patientId,jdbcType=BIGINT}
+        </if>
+        <if test="sessionType != null">
+            and session_type = #{sessionType,jdbcType=TINYINT}
+        </if>
+        <if test="status != null">
+            and status = #{status,jdbcType=TINYINT}
+        </if>
+        <if test="operatorId != null">
+            and operator_id = #{operatorId,jdbcType=BIGINT}
+        </if>
+        <if test="surgeonId != null">
+            and surgeon_id = #{surgeonId,jdbcType=BIGINT}
+        </if>
+        <if test="beginStartTime != null">
+            and start_time &gt;= #{beginStartTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endStartTime != null">
+            and start_time &lt;= #{endStartTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>

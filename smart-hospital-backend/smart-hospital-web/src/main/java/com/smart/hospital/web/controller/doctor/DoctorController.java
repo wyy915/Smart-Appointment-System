@@ -13,6 +13,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,6 +22,7 @@ import java.util.List;
 @RequestMapping("doctor")
 @Api(tags = "医生管理接口")
 @LoginRequired
+@ConditionalOnProperty(name = "feature.legacy-outpatient.enabled", havingValue = "true")
 public class DoctorController {
 
     @Autowired

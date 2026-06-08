@@ -9,7 +9,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:53+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class DepartmentVOConvertorImpl implements DepartmentVOConvertor {
@@ -43,16 +43,16 @@ public class DepartmentVOConvertorImpl implements DepartmentVOConvertor {
 
         DepartmentVO departmentVO = new DepartmentVO();
 
-        departmentVO.setCreateTime( po.getCreateTime() );
+        departmentVO.setId( po.getId() );
         departmentVO.setDeptCode( po.getDeptCode() );
         departmentVO.setDeptName( po.getDeptName() );
         departmentVO.setDeptType( po.getDeptType() );
-        departmentVO.setDescription( po.getDescription() );
-        departmentVO.setId( po.getId() );
-        departmentVO.setLocation( po.getLocation() );
         departmentVO.setPhone( po.getPhone() );
-        departmentVO.setSortNum( po.getSortNum() );
+        departmentVO.setLocation( po.getLocation() );
+        departmentVO.setDescription( po.getDescription() );
         departmentVO.setStatus( po.getStatus() );
+        departmentVO.setSortNum( po.getSortNum() );
+        departmentVO.setCreateTime( po.getCreateTime() );
         departmentVO.setUpdateTime( po.getUpdateTime() );
 
         return departmentVO;

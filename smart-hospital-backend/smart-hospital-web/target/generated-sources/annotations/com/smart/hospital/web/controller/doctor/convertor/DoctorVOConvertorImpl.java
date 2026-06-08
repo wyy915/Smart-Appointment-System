@@ -9,7 +9,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:53+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class DoctorVOConvertorImpl implements DoctorVOConvertor {
@@ -44,18 +44,18 @@ public class DoctorVOConvertorImpl implements DoctorVOConvertor {
 
         DoctorVO doctorVO = new DoctorVO();
 
-        doctorVO.setCreateTime( po.getCreateTime() );
+        doctorVO.setId( po.getId() );
+        doctorVO.setUserId( po.getUserId() );
         doctorVO.setDepartmentId( po.getDepartmentId() );
         doctorVO.setDoctorCode( po.getDoctorCode() );
         doctorVO.setGender( po.getGender() );
-        doctorVO.setId( po.getId() );
+        doctorVO.setTitle( po.getTitle() );
+        doctorVO.setSpecialty( po.getSpecialty() );
         doctorVO.setIntroduction( po.getIntroduction() );
         doctorVO.setOutpatientStatus( po.getOutpatientStatus() );
-        doctorVO.setSpecialty( po.getSpecialty() );
         doctorVO.setStatus( po.getStatus() );
-        doctorVO.setTitle( po.getTitle() );
+        doctorVO.setCreateTime( po.getCreateTime() );
         doctorVO.setUpdateTime( po.getUpdateTime() );
-        doctorVO.setUserId( po.getUserId() );
 
         return doctorVO;
     }

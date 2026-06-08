@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.trace.mapper.AuditTraceLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.trace.pojo.AuditTraceLogPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="businessId" column="business_id" jdbcType="BIGINT"/>
+        <result property="versionType" column="version_type" jdbcType="VARCHAR"/>
+        <result property="versionId" column="version_id" jdbcType="BIGINT"/>
+        <result property="actionType" column="action_type" jdbcType="VARCHAR"/>
+        <result property="actionDesc" column="action_desc" jdbcType="VARCHAR"/>
+        <result property="operatorUserId" column="operator_user_id" jdbcType="BIGINT"/>
+        <result property="operatorRoleCode" column="operator_role_code" jdbcType="VARCHAR"/>
+        <result property="requestUri" column="request_uri" jdbcType="VARCHAR"/>
+        <result property="traceId" column="trace_id" jdbcType="VARCHAR"/>
+        <result property="beforeSnapshot" column="before_snapshot" jdbcType="LONGVARCHAR"/>
+        <result property="afterSnapshot" column="after_snapshot" jdbcType="LONGVARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, business_type, business_id, version_type,
+        version_id, action_type, action_desc,
+        operator_user_id, operator_role_code, request_uri,
+        trace_id, before_snapshot, after_snapshot, create_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into audit_trace_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="businessId != null">business_id,</if>
+            <if test="versionType != null">version_type,</if>
+            <if test="versionId != null">version_id,</if>
+            <if test="actionType != null">action_type,</if>
+            <if test="actionDesc != null">action_desc,</if>
+            <if test="operatorUserId != null">operator_user_id,</if>
+            <if test="operatorRoleCode != null">operator_role_code,</if>
+            <if test="requestUri != null">request_uri,</if>
+            <if test="traceId != null">trace_id,</if>
+            <if test="beforeSnapshot != null">before_snapshot,</if>
+            <if test="afterSnapshot != null">after_snapshot,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="businessType != null">#{businessType,jdbcType=VARCHAR},</if>
+            <if test="businessId != null">#{businessId,jdbcType=BIGINT},</if>
+            <if test="versionType != null">#{versionType,jdbcType=VARCHAR},</if>
+            <if test="versionId != null">#{versionId,jdbcType=BIGINT},</if>
+            <if test="actionType != null">#{actionType,jdbcType=VARCHAR},</if>
+            <if test="actionDesc != null">#{actionDesc,jdbcType=VARCHAR},</if>
+            <if test="operatorUserId != null">#{operatorUserId,jdbcType=BIGINT},</if>
+            <if test="operatorRoleCode != null">#{operatorRoleCode,jdbcType=VARCHAR},</if>
+            <if test="requestUri != null">#{requestUri,jdbcType=VARCHAR},</if>
+            <if test="traceId != null">#{traceId,jdbcType=VARCHAR},</if>
+            <if test="beforeSnapshot != null">#{beforeSnapshot,jdbcType=LONGVARCHAR},</if>
+            <if test="afterSnapshot != null">#{afterSnapshot,jdbcType=LONGVARCHAR},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from audit_trace_log
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from audit_trace_log
+        where 1 = 1
+        <if test="businessType != null and businessType != ''">
+            and business_type = #{businessType,jdbcType=VARCHAR}
+        </if>
+        <if test="businessId != null">
+            and business_id = #{businessId,jdbcType=BIGINT}
+        </if>
+        <if test="versionType != null and versionType != ''">
+            and version_type = #{versionType,jdbcType=VARCHAR}
+        </if>
+        <if test="versionId != null">
+            and version_id = #{versionId,jdbcType=BIGINT}
+        </if>
+        <if test="actionType != null and actionType != ''">
+            and action_type = #{actionType,jdbcType=VARCHAR}
+        </if>
+        <if test="operatorUserId != null">
+            and operator_user_id = #{operatorUserId,jdbcType=BIGINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from audit_trace_log
+        where 1 = 1
+        <if test="businessType != null and businessType != ''">
+            and business_type = #{businessType,jdbcType=VARCHAR}
+        </if>
+        <if test="businessId != null">
+            and business_id = #{businessId,jdbcType=BIGINT}
+        </if>
+        <if test="versionType != null and versionType != ''">
+            and version_type = #{versionType,jdbcType=VARCHAR}
+        </if>
+        <if test="versionId != null">
+            and version_id = #{versionId,jdbcType=BIGINT}
+        </if>
+        <if test="actionType != null and actionType != ''">
+            and action_type = #{actionType,jdbcType=VARCHAR}
+        </if>
+        <if test="operatorUserId != null">
+            and operator_user_id = #{operatorUserId,jdbcType=BIGINT}
+        </if>
+        <if test="beginCreateTime != null">
+            and create_time &gt;= #{beginCreateTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endCreateTime != null">
+            and create_time &lt;= #{endCreateTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>

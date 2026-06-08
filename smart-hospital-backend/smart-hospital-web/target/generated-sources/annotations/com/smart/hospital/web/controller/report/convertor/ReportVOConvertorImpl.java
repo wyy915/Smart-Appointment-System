@@ -12,7 +12,7 @@ import javax.annotation.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-07T14:34:13+0800",
+    date = "2026-06-07T18:06:54+0800",
     comments = "version: 1.4.2.Final, compiler: Eclipse JDT (IDE) 3.46.0.v20260407-0427, environment: Java 21.0.10 (Eclipse Adoptium)"
 )
 public class ReportVOConvertorImpl implements ReportVOConvertor {
@@ -25,12 +25,12 @@ public class ReportVOConvertorImpl implements ReportVOConvertor {
 
         DailyAppointmentStatVO dailyAppointmentStatVO = new DailyAppointmentStatVO();
 
-        dailyAppointmentStatVO.setCancelledCount( po.getCancelledCount() );
-        dailyAppointmentStatVO.setCompletedCount( po.getCompletedCount() );
-        dailyAppointmentStatVO.setPendingPaymentCount( po.getPendingPaymentCount() );
         dailyAppointmentStatVO.setStatDate( po.getStatDate() );
         dailyAppointmentStatVO.setTotalAppointmentCount( po.getTotalAppointmentCount() );
+        dailyAppointmentStatVO.setPendingPaymentCount( po.getPendingPaymentCount() );
         dailyAppointmentStatVO.setWaitingVisitCount( po.getWaitingVisitCount() );
+        dailyAppointmentStatVO.setCompletedCount( po.getCompletedCount() );
+        dailyAppointmentStatVO.setCancelledCount( po.getCancelledCount() );
 
         return dailyAppointmentStatVO;
     }
@@ -57,10 +57,10 @@ public class ReportVOConvertorImpl implements ReportVOConvertor {
 
         DepartmentRevenueStatVO departmentRevenueStatVO = new DepartmentRevenueStatVO();
 
+        departmentRevenueStatVO.setStatDate( po.getStatDate() );
         departmentRevenueStatVO.setDepartmentId( po.getDepartmentId() );
         departmentRevenueStatVO.setDeptName( po.getDeptName() );
         departmentRevenueStatVO.setPaidOrderCount( po.getPaidOrderCount() );
-        departmentRevenueStatVO.setStatDate( po.getStatDate() );
         departmentRevenueStatVO.setTotalPaidAmount( po.getTotalPaidAmount() );
 
         return departmentRevenueStatVO;
@@ -88,10 +88,10 @@ public class ReportVOConvertorImpl implements ReportVOConvertor {
 
         DoctorVisitStatVO doctorVisitStatVO = new DoctorVisitStatVO();
 
-        doctorVisitStatVO.setDeptName( po.getDeptName() );
+        doctorVisitStatVO.setStatDate( po.getStatDate() );
         doctorVisitStatVO.setDoctorId( po.getDoctorId() );
         doctorVisitStatVO.setDoctorName( po.getDoctorName() );
-        doctorVisitStatVO.setStatDate( po.getStatDate() );
+        doctorVisitStatVO.setDeptName( po.getDeptName() );
         doctorVisitStatVO.setVisitCount( po.getVisitCount() );
 
         return doctorVisitStatVO;

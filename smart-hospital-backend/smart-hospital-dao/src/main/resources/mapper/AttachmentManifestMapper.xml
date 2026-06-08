@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.trace.mapper.AttachmentManifestMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.trace.pojo.AttachmentManifestPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="businessId" column="business_id" jdbcType="BIGINT"/>
+        <result property="versionType" column="version_type" jdbcType="VARCHAR"/>
+        <result property="versionId" column="version_id" jdbcType="BIGINT"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="fileType" column="file_type" jdbcType="VARCHAR"/>
+        <result property="storageUri" column="storage_uri" jdbcType="VARCHAR"/>
+        <result property="storageBucket" column="storage_bucket" jdbcType="VARCHAR"/>
+        <result property="sha256" column="sha256" jdbcType="CHAR"/>
+        <result property="fileSize" column="file_size" jdbcType="BIGINT"/>
+        <result property="uploadedBy" column="uploaded_by" jdbcType="BIGINT"/>
+        <result property="visibility" column="visibility" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, business_type, business_id, version_type,
+        version_id, file_name, file_type, storage_uri,
+        storage_bucket, sha256, file_size, uploaded_by,
+        visibility, create_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into attachment_manifest
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="businessId != null">business_id,</if>
+            <if test="versionType != null">version_type,</if>
+            <if test="versionId != null">version_id,</if>
+            <if test="fileName != null">file_name,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="storageUri != null">storage_uri,</if>
+            <if test="storageBucket != null">storage_bucket,</if>
+            <if test="sha256 != null">sha256,</if>
+            <if test="fileSize != null">file_size,</if>
+            <if test="uploadedBy != null">uploaded_by,</if>
+            <if test="visibility != null">visibility,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="businessType != null">#{businessType,jdbcType=VARCHAR},</if>
+            <if test="businessId != null">#{businessId,jdbcType=BIGINT},</if>
+            <if test="versionType != null">#{versionType,jdbcType=VARCHAR},</if>
+            <if test="versionId != null">#{versionId,jdbcType=BIGINT},</if>
+            <if test="fileName != null">#{fileName,jdbcType=VARCHAR},</if>
+            <if test="fileType != null">#{fileType,jdbcType=VARCHAR},</if>
+            <if test="storageUri != null">#{storageUri,jdbcType=VARCHAR},</if>
+            <if test="storageBucket != null">#{storageBucket,jdbcType=VARCHAR},</if>
+            <if test="sha256 != null">#{sha256,jdbcType=CHAR},</if>
+            <if test="fileSize != null">#{fileSize,jdbcType=BIGINT},</if>
+            <if test="uploadedBy != null">#{uploadedBy,jdbcType=BIGINT},</if>
+            <if test="visibility != null">#{visibility,jdbcType=TINYINT},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from attachment_manifest
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from attachment_manifest
+        where 1 = 1
+        <if test="businessType != null and businessType != ''">
+            and business_type = #{businessType,jdbcType=VARCHAR}
+        </if>
+        <if test="businessId != null">
+            and business_id = #{businessId,jdbcType=BIGINT}
+        </if>
+        <if test="versionType != null and versionType != ''">
+            and version_type = #{versionType,jdbcType=VARCHAR}
+        </if>
+        <if test="versionId != null">
+            and version_id = #{versionId,jdbcType=BIGINT}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            and file_type = #{fileType,jdbcType=VARCHAR}
+        </if>
+        <if test="uploadedBy != null">
+            and uploaded_by = #{uploadedBy,jdbcType=BIGINT}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from attachment_manifest
+        where 1 = 1
+        <if test="businessType != null and businessType != ''">
+            and business_type = #{businessType,jdbcType=VARCHAR}
+        </if>
+        <if test="businessId != null">
+            and business_id = #{businessId,jdbcType=BIGINT}
+        </if>
+        <if test="versionType != null and versionType != ''">
+            and version_type = #{versionType,jdbcType=VARCHAR}
+        </if>
+        <if test="versionId != null">
+            and version_id = #{versionId,jdbcType=BIGINT}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            and file_type = #{fileType,jdbcType=VARCHAR}
+        </if>
+        <if test="uploadedBy != null">
+            and uploaded_by = #{uploadedBy,jdbcType=BIGINT}
+        </if>
+    </select>
+</mapper>

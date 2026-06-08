@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smart.hospital.dao.trace.mapper.SurgeryProcedureLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.smart.hospital.dao.trace.pojo.SurgeryProcedureLogPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="sessionId" column="session_id" jdbcType="BIGINT"/>
+        <result property="logTime" column="log_time" jdbcType="TIMESTAMP"/>
+        <result property="stepCode" column="step_code" jdbcType="VARCHAR"/>
+        <result property="stepName" column="step_name" jdbcType="VARCHAR"/>
+        <result property="eventType" column="event_type" jdbcType="VARCHAR"/>
+        <result property="eventLevel" column="event_level" jdbcType="TINYINT"/>
+        <result property="eventContent" column="event_content" jdbcType="LONGVARCHAR"/>
+        <result property="operatorId" column="operator_id" jdbcType="BIGINT"/>
+        <result property="relatedVersionType" column="related_version_type" jdbcType="VARCHAR"/>
+        <result property="relatedVersionId" column="related_version_id" jdbcType="BIGINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, session_id, log_time, step_code,
+        step_name, event_type, event_level, event_content,
+        operator_id, related_version_type, related_version_id, create_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into surgery_procedure_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="sessionId != null">session_id,</if>
+            <if test="logTime != null">log_time,</if>
+            <if test="stepCode != null">step_code,</if>
+            <if test="stepName != null">step_name,</if>
+            <if test="eventType != null">event_type,</if>
+            <if test="eventLevel != null">event_level,</if>
+            <if test="eventContent != null">event_content,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="relatedVersionType != null">related_version_type,</if>
+            <if test="relatedVersionId != null">related_version_id,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="sessionId != null">#{sessionId,jdbcType=BIGINT},</if>
+            <if test="logTime != null">#{logTime,jdbcType=TIMESTAMP},</if>
+            <if test="stepCode != null">#{stepCode,jdbcType=VARCHAR},</if>
+            <if test="stepName != null">#{stepName,jdbcType=VARCHAR},</if>
+            <if test="eventType != null">#{eventType,jdbcType=VARCHAR},</if>
+            <if test="eventLevel != null">#{eventLevel,jdbcType=TINYINT},</if>
+            <if test="eventContent != null">#{eventContent,jdbcType=LONGVARCHAR},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+            <if test="relatedVersionType != null">#{relatedVersionType,jdbcType=VARCHAR},</if>
+            <if test="relatedVersionId != null">#{relatedVersionId,jdbcType=BIGINT},</if>
+            <if test="createTime != null">#{createTime,jdbcType=TIMESTAMP},</if>
+        </trim>
+    </insert>
+
+    <select id="selectOneById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from surgery_procedure_log
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from surgery_procedure_log
+        where 1 = 1
+        <if test="sessionId != null">
+            and session_id = #{sessionId,jdbcType=BIGINT}
+        </if>
+        <if test="eventType != null and eventType != ''">
+            and event_type = #{eventType,jdbcType=VARCHAR}
+        </if>
+        <if test="eventLevel != null">
+            and event_level = #{eventLevel,jdbcType=TINYINT}
+        </if>
+        <if test="operatorId != null">
+            and operator_id = #{operatorId,jdbcType=BIGINT}
+        </if>
+        <if test="beginLogTime != null">
+            and log_time &gt;= #{beginLogTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endLogTime != null">
+            and log_time &lt;= #{endLogTime,jdbcType=TIMESTAMP}
+        </if>
+        order by id desc
+        limit #{offset,jdbcType=BIGINT}, #{limit,jdbcType=INTEGER}
+    </select>
+
+    <select id="searchCount" resultType="int">
+        select count(*)
+        from surgery_procedure_log
+        where 1 = 1
+        <if test="sessionId != null">
+            and session_id = #{sessionId,jdbcType=BIGINT}
+        </if>
+        <if test="eventType != null and eventType != ''">
+            and event_type = #{eventType,jdbcType=VARCHAR}
+        </if>
+        <if test="eventLevel != null">
+            and event_level = #{eventLevel,jdbcType=TINYINT}
+        </if>
+        <if test="operatorId != null">
+            and operator_id = #{operatorId,jdbcType=BIGINT}
+        </if>
+        <if test="beginLogTime != null">
+            and log_time &gt;= #{beginLogTime,jdbcType=TIMESTAMP}
+        </if>
+        <if test="endLogTime != null">
+            and log_time &lt;= #{endLogTime,jdbcType=TIMESTAMP}
+        </if>
+    </select>
+</mapper>
